@@ -1,0 +1,94 @@
+import csv
+import random
+import os
+
+os.makedirs("data", exist_ok=True)
+
+def write_csv(path, header, rows):
+    with open(path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+# -------------------------
+# CUSTOMERS
+# -------------------------
+customers = []
+for i in range(1, 51):
+    customers.append([
+        i,
+        f"Customer {i}",
+        f"customer{i}@email.com",
+        f"+91{random.randint(7000000000, 9999999999)}",
+        f"2024-0{random.randint(1,9)}-{random.randint(10,28)}"
+    ])
+
+write_csv("data/customers.csv",
+          ["id", "name", "email", "phone", "join_date"],
+          customers)
+
+# -------------------------
+# PRODUCTS
+# -------------------------
+products = []
+for i in range(1, 31):
+    products.append([
+        i,
+        f"Product {i}",
+        round(random.uniform(100, 5000), 2),
+        random.choice(["Electronics", "Clothing", "Home", "Beauty", "Sports"])
+    ])
+
+write_csv("data/products.csv",
+          ["id", "name", "price", "category"],
+          products)
+
+# -------------------------
+# ORDERS
+# -------------------------
+orders = []
+for i in range(1, 101):
+    orders.append([
+        i,
+        random.randint(1, 50),
+        f"2024-0{random.randint(1,9)}-{random.randint(10,28)}",
+        random.choice(["Delivered", "Shipped", "Pending", "Cancelled"])
+    ])
+
+write_csv("data/orders.csv",
+          ["id", "customer_id", "order_date", "status"],
+          orders)
+
+# -------------------------
+# ORDER ITEMS
+# -------------------------
+order_items = []
+for i in range(1, 201):
+    order_items.append([
+        i,
+        random.randint(1, 100),
+        random.randint(1, 30),
+        random.randint(1, 5)
+    ])
+
+write_csv("data/order_items.csv",
+          ["id", "order_id", "product_id", "quantity"],
+          order_items)
+
+# -------------------------
+# PAYMENTS
+# -------------------------
+payments = []
+for i in range(1, 101):
+    payments.append([
+        i,
+        i,
+        random.choice(["UPI", "Card", "NetBanking", "COD"]),
+        round(random.uniform(100, 20000), 2)
+    ])
+
+write_csv("data/payments.csv",
+          ["id", "order_id", "method", "amount"],
+          payments)
+
+print("Synthetic ecommerce data generated successfully!")
